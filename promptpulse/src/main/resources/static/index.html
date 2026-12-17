@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PromptPulse</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">NovaStack</p>
+      <h1>PromptPulse</h1>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Main sections">
+    <button class="tab active" data-tab="dashboard" type="button">Dashboard</button>
+    <button class="tab" data-tab="models" type="button">Models</button>
+    <button class="tab" data-tab="usage" type="button">Usage</button>
+    <button class="tab" data-tab="assistant" type="button">AI Assistant</button>
+  </nav>
+
+  <main>
+    <section id="dashboard" class="tab-panel active">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">This month</p>
+          <h2>Engineer quotas</h2>
+        </div>
+        <button id="refresh-dashboard" class="secondary-button" type="button">Refresh</button>
+      </div>
+      <div id="dashboard-status" class="status" aria-live="polite"></div>
+      <div id="engineer-cards" class="engineer-grid"></div>
+    </section>
+
+    <section id="models" class="tab-panel">
+      <div class="section-heading"><h2>AI models</h2></div>
+      <div id="models-status" class="status" aria-live="polite"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Provider</th><th>Model name</th><th>Active</th></tr></thead>
+          <tbody id="models-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="usage" class="tab-panel">
+      <div class="usage-layout">
+        <div>
+          <div class="section-heading">
+            <h2>Usage history</h2>
+            <button id="refresh-usage" class="secondary-button" type="button">Refresh</button>
+          </div>
+          <div id="usage-status" class="status" aria-live="polite"></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Engineer</th><th>Model</th><th>Input</th><th>Output</th><th>Purpose</th><th>Date</th></tr></thead>
+              <tbody id="usage-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="form-card">
+          <h2>Record usage</h2>
+          <form id="usage-form">
+            <label>Engineer
+              <select id="engineer-select" required><option value="">Loading...</option></select>
+            </label>
+            <label>Model
+              <select id="model-select" required><option value="">Loading...</option></select>
+            </label>
+            <label>Input tokens
+              <input id="input-tokens" type="number" min="0" required>
+            </label>
+            <label>Output tokens
+              <input id="output-tokens" type="number" min="0" required>
+            </label>
+            <label>Purpose
+              <input id="purpose" type="text" maxlength="255" placeholder="Code review, planning...">
+            </label>
+            <div id="usage-form-status" class="status" aria-live="polite"></div>
+            <button id="usage-submit" class="primary-button" type="submit">Record usage</button>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <section id="assistant" class="tab-panel">
+      <div class="chat-layout">
+        <div class="chat-heading">
+          <div>
+            <p class="eyebrow">PromptPulse memory</p>
+            <h2>AI assistant</h2>
+          </div>
+          <div class="conversation-controls">
+            <label for="conversation-id">Conversation ID</label>
+            <input id="conversation-id" type="text" value="web-1">
+            <button id="new-conversation" class="secondary-button" type="button">New conversation</button>
+          </div>
+        </div>
+
+        <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+
+        <div class="examples" aria-label="Example questions">
+          <button type="button" class="example-button">How many tokens has Nour Ben Salem used this month?</button>
+          <button type="button" class="example-button">What is my name?</button>
+        </div>
+
+        <form id="chat-form" class="chat-form">
+          <input id="question" type="text" placeholder="Ask about PromptPulse..." aria-label="Question" required>
+          <button id="ask-button" class="primary-button" type="button">Ask</button>
+          <button id="stream-button" class="secondary-button" type="button">Stream</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

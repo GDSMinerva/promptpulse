@@ -1,0 +1,9 @@
+{
+  "properties": [
+    {
+      "name": "spring.ai.mcp.client.streamable-http.connections.promptpulse.url",
+      "type": "java.lang.String",
+      "description": "Base URL for the PromptPulse MCP Streamable HTTP connection."
+    }
+  ]
+}

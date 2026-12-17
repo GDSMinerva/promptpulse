@@ -1,0 +1,218 @@
+:root {
+  --navy: #17233c;
+  --blue: #3157d5;
+  --blue-light: #eef2ff;
+  --green: #168653;
+  --orange: #c97912;
+  --red: #c43d48;
+  --ink: #1d2942;
+  --muted: #68738a;
+  --border: #dde3ee;
+  --surface: #ffffff;
+  --background: #f4f7fb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--background);
+}
+
+.app-header {
+  padding: 22px clamp(16px, 4vw, 48px) 14px;
+  color: white;
+  background: var(--navy);
+}
+
+.app-header h1, .section-heading h2, .chat-heading h2, .form-card h2 {
+  margin: 0;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--blue);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.app-header .eyebrow { color: #aebcf2; }
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 0 clamp(16px, 4vw, 48px);
+  overflow-x: auto;
+  background: var(--navy);
+}
+
+.tab {
+  border: 0;
+  border-bottom: 3px solid transparent;
+  padding: 12px 16px;
+  color: #cfd6e7;
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tab.active {
+  color: white;
+  border-bottom-color: #93a8ff;
+  font-weight: 700;
+}
+
+main { padding: 24px clamp(16px, 4vw, 48px) 48px; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.section-heading, .chat-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.status {
+  min-height: 22px;
+  margin: 8px 0;
+  font-size: 0.92rem;
+}
+
+.status.loading { color: var(--muted); }
+.status.error { color: var(--red); }
+.status.success { color: var(--green); }
+
+.engineer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.engineer-card, .form-card, .chat-layout {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgba(23, 35, 60, 0.06);
+}
+
+.engineer-card { padding: 18px; }
+.engineer-card h3 { margin: 0 0 4px; }
+.team { color: var(--muted); margin: 0 0 16px; }
+.quota-metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.metric span { display: block; color: var(--muted); font-size: 0.78rem; }
+.metric strong { font-size: 1.08rem; }
+
+.progress-track {
+  height: 9px;
+  margin: 16px 0 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #edf0f5;
+}
+
+.progress-bar { height: 100%; min-width: 0; border-radius: 999px; transition: width 250ms ease; }
+.status-badge { display: inline-block; padding: 5px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: white; }
+table { width: 100%; border-collapse: collapse; min-width: 650px; }
+th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: #fafbfe; }
+
+.usage-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 18px; align-items: start; }
+.form-card { padding: 18px; }
+.form-card h2 { margin-bottom: 14px; }
+
+form label {
+  display: grid;
+  gap: 7px;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+input, select {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 10px;
+  color: var(--ink);
+  background: white;
+  font: inherit;
+}
+
+input:focus, select:focus { outline: 3px solid rgba(49, 87, 213, 0.14); border-color: var(--blue); }
+
+.primary-button, .secondary-button, .example-button {
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.primary-button { border: 1px solid var(--blue); color: white; background: var(--blue); }
+.secondary-button { border: 1px solid var(--border); color: var(--ink); background: white; }
+.primary-button:disabled, .secondary-button:disabled { opacity: 0.55; cursor: wait; }
+
+.chat-layout { min-height: 580px; padding: 18px; }
+.conversation-controls { display: grid; grid-template-columns: auto minmax(140px, 220px) auto; align-items: end; gap: 8px; }
+.conversation-controls label { color: var(--muted); font-size: 0.78rem; align-self: center; }
+
+.chat-messages {
+  height: 390px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  background: #fafbfe;
+}
+
+.message {
+  max-width: 78%;
+  margin: 8px 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+
+.message.user { margin-left: auto; color: white; background: var(--blue); border-bottom-right-radius: 3px; }
+.message.assistant { margin-right: auto; border: 1px solid var(--border); background: white; border-bottom-left-radius: 3px; }
+.message.error { margin-right: auto; color: var(--red); border: 1px solid #efbdc2; background: #fff5f6; }
+.message.thinking { color: var(--muted); font-style: italic; }
+
+.examples { display: flex; gap: 8px; margin: 10px 0; flex-wrap: wrap; }
+.example-button { border: 1px solid #cbd4ff; color: var(--blue); background: var(--blue-light); font-size: 0.82rem; }
+
+.chat-form { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; }
+
+@media (max-width: 850px) {
+  .usage-layout { grid-template-columns: 1fr; }
+  .form-card { order: -1; }
+  .chat-heading { align-items: flex-start; flex-direction: column; }
+  .conversation-controls { width: 100%; grid-template-columns: 1fr; }
+  .conversation-controls label { align-self: start; }
+}
+
+@media (max-width: 560px) {
+  .app-header { padding-top: 16px; }
+  main { padding: 18px 12px 36px; }
+  .tabs { padding: 0 12px; }
+  .chat-layout { min-height: 520px; padding: 12px; }
+  .chat-messages { height: 330px; }
+  .message { max-width: 92%; }
+  .chat-form { grid-template-columns: 1fr 1fr; }
+  .chat-form input { grid-column: 1 / -1; }
+  .section-heading { align-items: flex-start; }
+}
