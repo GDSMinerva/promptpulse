@@ -338,7 +338,9 @@ async function askQuestion() {
     });
     const data = await response.json();
     thinking.className = "message assistant";
-    thinking.textContent = data.answer;
+    thinking.textContent = typeof data.answer === "string" && data.answer.trim()
+      ? data.answer
+      : "No answer received";
   } catch (error) {
     thinking.className = "message error";
     thinking.textContent = `Could not get an answer: ${error.message}`;
@@ -359,10 +361,7 @@ async function streamQuestion() {
 
   try {
     const params = new URLSearchParams({ question, conversationId });
-    const response = await fetch(`/api/ai/stream?${params.toString()}`);
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
-    }
+    const response = await apiFetch(`/api/ai/stream?${params.toString()}`);
     if (!response.body) {
       throw new Error("This browser does not support streaming responses");
     }
@@ -381,7 +380,10 @@ async function streamQuestion() {
       buffer = processSseBuffer(buffer, thinking);
     }
     buffer += decoder.decode();
-    processSseBuffer(`${buffer}\n\n`, thinking);
+    buffer = processSseBuffer(`${buffer}\n\n`, thinking);
+    if (thinking.textContent.length === 0) {
+      thinking.textContent = "No answer received";
+    }
   } catch (error) {
     thinking.className = "message error";
     thinking.textContent = `Could not stream an answer: ${error.message}`;
@@ -394,7 +396,7 @@ function processSseBuffer(buffer, target) {
   let boundary = buffer.match(/\r?\n\r?\n/);
   while (boundary) {
     const boundaryIndex = boundary.index;
-    const event = buffer.slice(0, boundary);
+    const event = buffer.slice(0, boundaryIndex);
     appendSseData(event, target);
     buffer = buffer.slice(boundaryIndex + boundary[0].length);
     boundary = buffer.match(/\r?\n\r?\n/);
@@ -403,13 +405,13 @@ function processSseBuffer(buffer, target) {
 }
 
 function appendSseData(event, target) {
-  event.split(/\r?\n/).forEach(line => {
-    if (!line.startsWith("data:")) return;
-    let chunk = line.slice(5);
-    if (chunk.startsWith(" ")) chunk = chunk.slice(1);
-    target.textContent += chunk;
-  });
-  target.parentElement.scrollTop = target.parentElement.scrollHeight;
+  const dataLines = event.split(/\r?\n/)
+    .filter(line => line.startsWith("data:"))
+    .map(line => line.slice(5));
+  if (dataLines.length > 0) {
+    target.textContent += dataLines.join("\n");
+    target.parentElement.scrollTop = target.parentElement.scrollHeight;
+  }
 }
 
 function setupChat() {
